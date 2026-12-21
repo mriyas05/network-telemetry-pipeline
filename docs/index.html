@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Network telemetry | Batch analytics</title>
+<style>
+:root {color-scheme:light;--ink:#143046;--muted:#567080;--border:#d9e6ec;--teal:#0b8078}
+*{box-sizing:border-box} body{margin:0;background:#f3f7f9;color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:32px 22px} header{padding:24px 0 20px;border-bottom:1px solid var(--border)}
+h1{font-size:clamp(27px,4vw,43px);margin:8px 0;letter-spacing:-.04em} h2{font-size:21px;margin:0 0 12px}
+p{color:var(--muted)} .tag{font-size:12px;color:var(--teal);font-weight:650;text-transform:uppercase;letter-spacing:.09em}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+.kpi,section{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px}
+.kpi span{display:block;font-size:13px;color:var(--muted)} .kpi strong{display:block;font-size:28px;letter-spacing:-.04em}
+section{margin:16px 0;overflow:auto} table{border-collapse:collapse;width:100%;min-width:510px}
+th,td{padding:10px;text-align:right;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left} thead th{font-size:12px;color:var(--muted)} tbody th{font-weight:500}
+.bar{display:inline-block;width:80px;background:#e9eff1;height:8px;border-radius:6px;margin-right:9px;vertical-align:middle;overflow:hidden}
+.bar span{height:100%;display:block;background:var(--teal)} .quality{display:flex;flex-wrap:wrap;gap:24px}
+.quality div{display:flex;flex-direction:column} .quality strong{font-size:22px} footer{color:var(--muted);font-size:13px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)} main{padding:18px 12px}}
+</style></head><body><main><header><span class='tag'>Synthetic dataset · batch monitoring</span>
+<h1>Network telemetry overview</h1><p>Validated probe samples, operational trends, and ingestion quality.</p></header>
+<div class='kpis'><div class='kpi'><span>Validated samples</span><strong>4,032</strong></div><div class='kpi'><span>Monitored sites</span><strong>4</strong></div><div class='kpi'><span>Sample availability</span><strong>98.49%</strong></div><div class='kpi'><span>Avg. successful latency</span><strong>31.33 ms</strong></div></div>
+<section><h2>Site performance</h2><p>Sites ordered by sample-based availability, lowest first.</p>
+<table><thead><tr><th scope='col'>Site</th><th scope='col'>Devices</th><th scope='col'>Samples</th><th scope='col'>Down</th><th scope='col'>Availability</th><th scope='col'>Avg. latency</th><th scope='col'>Avg. loss</th></tr></thead><tbody><tr><th scope='row'>West</th><td>3</td><td>1,008</td><td>31</td><td>96.92%</td><td>45.07 ms</td><td>4.02%</td></tr><tr><th scope='row'>East</th><td>3</td><td>1,008</td><td>13</td><td>98.71%</td><td>35.55 ms</td><td>2.26%</td></tr><tr><th scope='row'>South</th><td>3</td><td>1,008</td><td>11</td><td>98.91%</td><td>26.96 ms</td><td>2.07%</td></tr><tr><th scope='row'>North</th><td>3</td><td>1,008</td><td>6</td><td>99.40%</td><td>18.07 ms</td><td>1.57%</td></tr></tbody></table></section>
+<section><h2>Daily trend</h2><p>Availability bars use a fixed 0–100% scale. Latency averages include successful samples only.</p>
+<table><thead><tr><th scope='col'>UTC date</th><th scope='col'>Samples</th><th scope='col'>Down</th><th scope='col'>Availability</th><th scope='col'>Avg. latency</th></tr></thead><tbody><tr><th scope='row'>2026-01-01</th><td>288</td><td>5</td><td><div class='bar'><span style='width:98.26%'></span></div>98.26%</td><td>31.35 ms</td></tr><tr><th scope='row'>2026-01-02</th><td>288</td><td>3</td><td><div class='bar'><span style='width:98.96%'></span></div>98.96%</td><td>31.35 ms</td></tr><tr><th scope='row'>2026-01-03</th><td>288</td><td>18</td><td><div class='bar'><span style='width:93.75%'></span></div>93.75%</td><td>30.45 ms</td></tr><tr><th scope='row'>2026-01-04</th><td>288</td><td>7</td><td><div class='bar'><span style='width:97.57%'></span></div>97.57%</td><td>31.78 ms</td></tr><tr><th scope='row'>2026-01-05</th><td>288</td><td>3</td><td><div class='bar'><span style='width:98.96%'></span></div>98.96%</td><td>30.95 ms</td></tr><tr><th scope='row'>2026-01-06</th><td>288</td><td>3</td><td><div class='bar'><span style='width:98.96%'></span></div>98.96%</td><td>31.46 ms</td></tr><tr><th scope='row'>2026-01-07</th><td>288</td><td>2</td><td><div class='bar'><span style='width:99.31%'></span></div>99.31%</td><td>31.87 ms</td></tr><tr><th scope='row'>2026-01-08</th><td>288</td><td>0</td><td><div class='bar'><span style='width:100.0%'></span></div>100.00%</td><td>31.84 ms</td></tr><tr><th scope='row'>2026-01-09</th><td>288</td><td>6</td><td><div class='bar'><span style='width:97.92%'></span></div>97.92%</td><td>30.75 ms</td></tr><tr><th scope='row'>2026-01-10</th><td>288</td><td>6</td><td><div class='bar'><span style='width:97.92%'></span></div>97.92%</td><td>30.81 ms</td></tr><tr><th scope='row'>2026-01-11</th><td>288</td><td>4</td><td><div class='bar'><span style='width:98.61%'></span></div>98.61%</td><td>31.99 ms</td></tr><tr><th scope='row'>2026-01-12</th><td>288</td><td>0</td><td><div class='bar'><span style='width:100.0%'></span></div>100.00%</td><td>31.64 ms</td></tr><tr><th scope='row'>2026-01-13</th><td>288</td><td>3</td><td><div class='bar'><span style='width:98.96%'></span></div>98.96%</td><td>30.96 ms</td></tr><tr><th scope='row'>2026-01-14</th><td>288</td><td>1</td><td><div class='bar'><span style='width:99.65%'></span></div>99.65%</td><td>31.33 ms</td></tr></tbody></table></section>
+<section><h2>Data quality</h2><div class='quality'>
+<div><span>Batch runs</span><strong>1</strong></div>
+<div><span>Input rows</span><strong>4,050</strong></div>
+<div><span>Inserted</span><strong>4,032</strong></div>
+<div><span>Duplicates</span><strong>12</strong></div>
+<div><span>Rejected</span><strong>6</strong></div></div>
+<h3>Rejected rows by reason</h3><table><thead><tr><th scope='col'>Reason</th><th scope='col'>Count</th></tr></thead>
+<tbody><tr><th scope='row'>event_id conflicts with an existing record</th><td>1</td></tr><tr><th scope='row'>invalid JSON or UTF-8</th><td>1</td></tr><tr><th scope='row'>invalid status</th><td>1</td></tr><tr><th scope='row'>invalid timestamp; timezone required</th><td>1</td></tr><tr><th scope='row'>latency_ms outside allowed range</th><td>1</td></tr><tr><th scope='row'>packet_loss_pct outside allowed range</th><td>1</td></tr></tbody></table></section>
+<footer>Availability = successful probes / all validated probes; not measured continuous uptime. All demo observations are generated, not real infrastructure data.</footer></main></body></html>
