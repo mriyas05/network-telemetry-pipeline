@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Network telemetry</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--red:#ff453c;--line:#303033;--gray:#aaaab0;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{margin:0;background:#101012;color:#f5f5f6;font:15px Arial,Helvetica,sans-serif}
+main{width:min(1120px,92%);margin:auto;padding-bottom:48px}
+header,.row,summary,li{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:68px;border-bottom:1px solid var(--line)}
+.logo{font-weight:900;letter-spacing:-.6px;font-size:19px;display:flex;align-items:center;gap:12px}
+.logo:before{content:'';width:26px;height:20px;transform:skew(-22deg);background:repeating-linear-gradient(90deg,var(--red) 0 6px,transparent 6px 10px);margin-left:4px}
+small,.meta,summary,thead{font:12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+h1{font-size:clamp(36px,5vw,65px);letter-spacing:-.065em;margin:0;line-height:1}
+h1:after{content:'.';color:var(--red)}
+.hero{padding:38px 0 30px;align-items:baseline;flex-wrap:wrap}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);padding:22px 0}
+.metrics div+div{padding-left:10%;border-left:1px solid var(--line)}
+.metrics strong{display:block;font-size:clamp(26px,3.5vw,46px);letter-spacing:-.055em;margin-top:8px;font-variant-numeric:tabular-nums}
+h2{font-size:22px;letter-spacing:-.045em;margin:0}
+section{margin-top:32px}
+.chart{display:flex;gap:12px;margin:20px 0 10px}
+.axis{display:flex;flex-direction:column;justify-content:space-between;height:190px;padding-top:10px;font:11px var(--mono);color:var(--gray);text-align:right}
+.plot{overflow-x:auto;display:flex;flex:1;padding-top:16px;scrollbar-width:thin}
+.point{background:none;cursor:pointer;border:0;padding:0;color:inherit;flex:1 0 48px;min-width:0}
+.track{display:flex;align-items:end;justify-content:center;height:168px;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 20%;border-bottom:1px solid var(--line)}
+.point i{display:block;width:54%;max-width:48px;height:var(--h);position:relative;background:#cecfd2;transition:background .15s}
+.point .peak,.point:hover i,.point:focus i,.point.selected i{background:var(--red)}
+.point b{font:12px var(--mono);position:absolute;top:-16px;left:0;right:0;color:#eee}
+.point small{display:block;margin:12px 0 5px;font-size:11px;letter-spacing:0}
+.point:focus-visible{outline:1px solid white;outline-offset:-1px}
+#readout{font:13px/1.5 var(--mono);color:#ddd;border-left:3px solid var(--red);padding-left:10px}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}
+td,th{font:14px var(--mono);padding:14px 10px;border-bottom:1px solid var(--line)}
+thead th{font-size:11px;color:var(--gray)}
+th:first-child{text-align:left;padding-left:0}tbody th{text-transform:uppercase;font-weight:bold}
+td:last-child,thead th:last-child{padding-right:0}
+.scroll{overflow:auto;margin-top:10px}
+tbody tr:hover{background:#1c1c20}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;line-height:1.6}
+summary:after{content:'+';font-size:19px;color:var(--red)}
+details[open] summary:after{content:'−'}
+p,ul{color:#bdbdc2;line-height:1.6;max-width:720px;padding:0}
+li{font:13px/2 var(--mono)}
+@media(max-width:720px){.metrics{grid-template-columns:repeat(2,1fr);row-gap:24px}.metrics div:nth-child(3){padding:0;border:0}.hero{padding:28px 0 22px}small,.meta,summary{font-size:10px}.logo{font-size:16px}h2{font-size:19px}.point{flex-basis:44px}.scroll th:first-child{position:sticky;left:0;background:#101012}.row{flex-wrap:wrap}.metrics strong{font-size:32px}}
+</style>
+<main>
+<header><div class="logo">NET / 01</div><small>Synthetic data &nbsp; / &nbsp; Batch report</small></header>
+<div class="row hero"><h1>Network telemetry</h1><span class="meta">$period</span></div>
+<div class="metrics">$cards</div>
+<section><div class="row"><h2>Failed probes by day</h2><small>Count / UTC</small></div>
+<div class="chart"><div class="axis" aria-hidden="true">$ticks</div><div class="plot">$bars</div></div>
+<div id="readout" aria-live="polite">$caption</div></section>
+<section><div class="row"><h2>Site breakdown</h2><small>$sites sites</small></div>
+<div class="scroll"><table><thead><tr><th>Site</th><th>Devices</th><th>Probes</th><th>Failed</th><th>Availability</th><th>Avg latency</th><th>Avg loss</th></tr></thead><tbody>$rows</tbody></table></div></section>
+<details><summary>Ingestion &nbsp; / &nbsp; $inserted accepted · $duplicates duplicates · $rejected rejected</summary>
+<p>Input rows: $total · Batches: $runs</p><ul>$reason_list</ul></details>
+<details><summary>How metrics are calculated</summary><p>Availability is the share of probes that succeeded. It estimates reachability at sample times. Mean latency excludes failed probes. Mean packet loss includes them at 100% loss. The demo uses synthetic hourly readings.</p></details>
+</main>
+<script>
+const points=document.querySelectorAll('.point'), readout=document.querySelector('#readout');
+function selectPoint(e){
+  points.forEach(p=>p.classList.toggle('selected',p===e.currentTarget));
+  readout.textContent=e.currentTarget.getAttribute('aria-label')+' mean latency';
+}
+points.forEach(p=>['focus','click','mouseenter'].forEach(event=>p.addEventListener(event,selectPoint)));
+</script>
+</html>

@@ -1,35 +1,111 @@
 <!doctype html>
-<html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
-<title>Network telemetry | Batch analytics</title>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Network telemetry</title>
 <style>
-:root {color-scheme:light;--ink:#143046;--muted:#567080;--border:#d9e6ec;--teal:#0b8078}
-*{box-sizing:border-box} body{margin:0;background:#f3f7f9;color:var(--ink);font:15px/1.55 system-ui,sans-serif}
-main{max-width:1140px;margin:auto;padding:32px 22px} header{padding:24px 0 20px;border-bottom:1px solid var(--border)}
-h1{font-size:clamp(27px,4vw,43px);margin:8px 0;letter-spacing:-.04em} h2{font-size:21px;margin:0 0 12px}
-p{color:var(--muted)} .tag{font-size:12px;color:var(--teal);font-weight:650;text-transform:uppercase;letter-spacing:.09em}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
-.kpi,section{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px}
-.kpi span{display:block;font-size:13px;color:var(--muted)} .kpi strong{display:block;font-size:28px;letter-spacing:-.04em}
-section{margin:16px 0;overflow:auto} table{border-collapse:collapse;width:100%;min-width:510px}
-th,td{padding:10px;text-align:right;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
-th:first-child,td:first-child{text-align:left} thead th{font-size:12px;color:var(--muted)} tbody th{font-weight:500}
-.bar{display:inline-block;width:80px;background:#e9eff1;height:8px;border-radius:6px;margin-right:9px;vertical-align:middle;overflow:hidden}
-.bar span{height:100%;display:block;background:var(--teal)} .quality{display:flex;flex-wrap:wrap;gap:24px}
-.quality div{display:flex;flex-direction:column} .quality strong{font-size:22px} footer{color:var(--muted);font-size:13px}
-@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)} main{padding:18px 12px}}
-</style></head><body><main><header><span class='tag'>Synthetic dataset · batch monitoring</span>
-<h1>Network telemetry overview</h1><p>Validated probe samples, operational trends, and ingestion quality.</p></header>
-<div class='kpis'><div class='kpi'><span>Validated samples</span><strong>4,032</strong></div><div class='kpi'><span>Monitored sites</span><strong>4</strong></div><div class='kpi'><span>Sample availability</span><strong>98.49%</strong></div><div class='kpi'><span>Avg. successful latency</span><strong>31.33 ms</strong></div></div>
-<section><h2>Site performance</h2><p>Sites ordered by sample-based availability, lowest first.</p>
-<table><thead><tr><th scope='col'>Site</th><th scope='col'>Devices</th><th scope='col'>Samples</th><th scope='col'>Down</th><th scope='col'>Availability</th><th scope='col'>Avg. latency</th><th scope='col'>Avg. loss</th></tr></thead><tbody><tr><th scope='row'>West</th><td>3</td><td>1,008</td><td>31</td><td>96.92%</td><td>45.07 ms</td><td>4.02%</td></tr><tr><th scope='row'>East</th><td>3</td><td>1,008</td><td>13</td><td>98.71%</td><td>35.55 ms</td><td>2.26%</td></tr><tr><th scope='row'>South</th><td>3</td><td>1,008</td><td>11</td><td>98.91%</td><td>26.96 ms</td><td>2.07%</td></tr><tr><th scope='row'>North</th><td>3</td><td>1,008</td><td>6</td><td>99.40%</td><td>18.07 ms</td><td>1.57%</td></tr></tbody></table></section>
-<section><h2>Daily trend</h2><p>Availability bars use a fixed 0–100% scale. Latency averages include successful samples only.</p>
-<table><thead><tr><th scope='col'>UTC date</th><th scope='col'>Samples</th><th scope='col'>Down</th><th scope='col'>Availability</th><th scope='col'>Avg. latency</th></tr></thead><tbody><tr><th scope='row'>2026-01-01</th><td>288</td><td>5</td><td><div class='bar'><span style='width:98.26%'></span></div>98.26%</td><td>31.35 ms</td></tr><tr><th scope='row'>2026-01-02</th><td>288</td><td>3</td><td><div class='bar'><span style='width:98.96%'></span></div>98.96%</td><td>31.35 ms</td></tr><tr><th scope='row'>2026-01-03</th><td>288</td><td>18</td><td><div class='bar'><span style='width:93.75%'></span></div>93.75%</td><td>30.45 ms</td></tr><tr><th scope='row'>2026-01-04</th><td>288</td><td>7</td><td><div class='bar'><span style='width:97.57%'></span></div>97.57%</td><td>31.78 ms</td></tr><tr><th scope='row'>2026-01-05</th><td>288</td><td>3</td><td><div class='bar'><span style='width:98.96%'></span></div>98.96%</td><td>30.95 ms</td></tr><tr><th scope='row'>2026-01-06</th><td>288</td><td>3</td><td><div class='bar'><span style='width:98.96%'></span></div>98.96%</td><td>31.46 ms</td></tr><tr><th scope='row'>2026-01-07</th><td>288</td><td>2</td><td><div class='bar'><span style='width:99.31%'></span></div>99.31%</td><td>31.87 ms</td></tr><tr><th scope='row'>2026-01-08</th><td>288</td><td>0</td><td><div class='bar'><span style='width:100.0%'></span></div>100.00%</td><td>31.84 ms</td></tr><tr><th scope='row'>2026-01-09</th><td>288</td><td>6</td><td><div class='bar'><span style='width:97.92%'></span></div>97.92%</td><td>30.75 ms</td></tr><tr><th scope='row'>2026-01-10</th><td>288</td><td>6</td><td><div class='bar'><span style='width:97.92%'></span></div>97.92%</td><td>30.81 ms</td></tr><tr><th scope='row'>2026-01-11</th><td>288</td><td>4</td><td><div class='bar'><span style='width:98.61%'></span></div>98.61%</td><td>31.99 ms</td></tr><tr><th scope='row'>2026-01-12</th><td>288</td><td>0</td><td><div class='bar'><span style='width:100.0%'></span></div>100.00%</td><td>31.64 ms</td></tr><tr><th scope='row'>2026-01-13</th><td>288</td><td>3</td><td><div class='bar'><span style='width:98.96%'></span></div>98.96%</td><td>30.96 ms</td></tr><tr><th scope='row'>2026-01-14</th><td>288</td><td>1</td><td><div class='bar'><span style='width:99.65%'></span></div>99.65%</td><td>31.33 ms</td></tr></tbody></table></section>
-<section><h2>Data quality</h2><div class='quality'>
-<div><span>Batch runs</span><strong>1</strong></div>
-<div><span>Input rows</span><strong>4,050</strong></div>
-<div><span>Inserted</span><strong>4,032</strong></div>
-<div><span>Duplicates</span><strong>12</strong></div>
-<div><span>Rejected</span><strong>6</strong></div></div>
-<h3>Rejected rows by reason</h3><table><thead><tr><th scope='col'>Reason</th><th scope='col'>Count</th></tr></thead>
-<tbody><tr><th scope='row'>event_id conflicts with an existing record</th><td>1</td></tr><tr><th scope='row'>invalid JSON or UTF-8</th><td>1</td></tr><tr><th scope='row'>invalid status</th><td>1</td></tr><tr><th scope='row'>invalid timestamp; timezone required</th><td>1</td></tr><tr><th scope='row'>latency_ms outside allowed range</th><td>1</td></tr><tr><th scope='row'>packet_loss_pct outside allowed range</th><td>1</td></tr></tbody></table></section>
-<footer>Availability = successful probes / all validated probes; not measured continuous uptime. All demo observations are generated, not real infrastructure data.</footer></main></body></html>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--red:#ff453c;--line:#303033;--gray:#aaaab0;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{margin:0;background:#101012;color:#f5f5f6;font:15px Arial,Helvetica,sans-serif}
+main{width:min(1120px,92%);margin:auto;padding-bottom:48px}
+header,.row,summary,li{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:68px;border-bottom:1px solid var(--line)}
+.logo{font-weight:900;letter-spacing:-.6px;font-size:19px;display:flex;align-items:center;gap:12px}
+.logo:before{content:'';width:26px;height:20px;transform:skew(-22deg);background:repeating-linear-gradient(90deg,var(--red) 0 6px,transparent 6px 10px);margin-left:4px}
+small,.meta,summary,thead{font:12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+h1{font-size:clamp(36px,5vw,65px);letter-spacing:-.065em;margin:0;line-height:1}
+h1:after{content:'.';color:var(--red)}
+.hero{padding:38px 0 30px;align-items:baseline;flex-wrap:wrap}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);padding:22px 0}
+.metrics div+div{padding-left:10%;border-left:1px solid var(--line)}
+.metrics strong{display:block;font-size:clamp(26px,3.5vw,46px);letter-spacing:-.055em;margin-top:8px;font-variant-numeric:tabular-nums}
+h2{font-size:22px;letter-spacing:-.045em;margin:0}
+section{margin-top:32px}
+.chart{display:flex;gap:12px;margin:20px 0 10px}
+.axis{display:flex;flex-direction:column;justify-content:space-between;height:190px;padding-top:10px;font:11px var(--mono);color:var(--gray);text-align:right}
+.plot{overflow-x:auto;display:flex;flex:1;padding-top:16px;scrollbar-width:thin}
+.point{background:none;cursor:pointer;border:0;padding:0;color:inherit;flex:1 0 48px;min-width:0}
+.track{display:flex;align-items:end;justify-content:center;height:168px;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 20%;border-bottom:1px solid var(--line)}
+.point i{display:block;width:54%;max-width:48px;height:var(--h);position:relative;background:#cecfd2;transition:background .15s}
+.point .peak,.point:hover i,.point:focus i,.point.selected i{background:var(--red)}
+.point b{font:12px var(--mono);position:absolute;top:-16px;left:0;right:0;color:#eee}
+.point small{display:block;margin:12px 0 5px;font-size:11px;letter-spacing:0}
+.point:focus-visible{outline:1px solid white;outline-offset:-1px}
+#readout{font:13px/1.5 var(--mono);color:#ddd;border-left:3px solid var(--red);padding-left:10px}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}
+td,th{font:14px var(--mono);padding:14px 10px;border-bottom:1px solid var(--line)}
+thead th{font-size:11px;color:var(--gray)}
+th:first-child{text-align:left;padding-left:0}tbody th{text-transform:uppercase;font-weight:bold}
+td:last-child,thead th:last-child{padding-right:0}
+.scroll{overflow:auto;margin-top:10px}
+tbody tr:hover{background:#1c1c20}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;line-height:1.6}
+summary:after{content:'+';font-size:19px;color:var(--red)}
+details[open] summary:after{content:'−'}
+p,ul{color:#bdbdc2;line-height:1.6;max-width:720px;padding:0}
+li{font:13px/2 var(--mono)}
+@media(max-width:720px){.metrics{grid-template-columns:repeat(2,1fr);row-gap:24px}.metrics div:nth-child(3){padding:0;border:0}.hero{padding:28px 0 22px}small,.meta,summary{font-size:10px}.logo{font-size:16px}h2{font-size:19px}.point{flex-basis:44px}.scroll th:first-child{position:sticky;left:0;background:#101012}.row{flex-wrap:wrap}.metrics strong{font-size:32px}}
+</style>
+<main>
+<header><div class="logo">NET / 01</div><small>Synthetic data &nbsp; / &nbsp; Batch report</small></header>
+<div class="row hero"><h1>Network telemetry</h1><span class="meta">2026-01-01 — 2026-01-14 UTC</span></div>
+<div class="metrics"><div><small>Availability</small><strong>98.49%</strong></div><div><small>Mean latency</small><strong>31.33 ms</strong></div><div><small>Failed probes</small><strong>61</strong></div><div><small>Total probes</small><strong>4,032</strong></div></div>
+<section><div class="row"><h2>Failed probes by day</h2><small>Count / UTC</small></div>
+<div class="chart"><div class="axis" aria-hidden="true"><span>20</span><span>16</span><span>12</span><span>8</span><span>4</span><span>0</span></div><div class="plot"><button class="point" aria-label="2026-01-01 · 5 failed / 288 probes · 31.35 ms" style="--h:25.0000%">
+          <span class="track"><i class=""><b>5</b></i></span>
+          <small>Jan 01</small></button><button class="point" aria-label="2026-01-02 · 3 failed / 288 probes · 31.35 ms" style="--h:15.0000%">
+          <span class="track"><i class=""><b>3</b></i></span>
+          <small>Jan 02</small></button><button class="point" aria-label="2026-01-03 · 18 failed / 288 probes · 30.45 ms" style="--h:90.0000%">
+          <span class="track"><i class="peak"><b>18</b></i></span>
+          <small>Jan 03</small></button><button class="point" aria-label="2026-01-04 · 7 failed / 288 probes · 31.78 ms" style="--h:35.0000%">
+          <span class="track"><i class=""><b>7</b></i></span>
+          <small>Jan 04</small></button><button class="point" aria-label="2026-01-05 · 3 failed / 288 probes · 30.95 ms" style="--h:15.0000%">
+          <span class="track"><i class=""><b>3</b></i></span>
+          <small>Jan 05</small></button><button class="point" aria-label="2026-01-06 · 3 failed / 288 probes · 31.46 ms" style="--h:15.0000%">
+          <span class="track"><i class=""><b>3</b></i></span>
+          <small>Jan 06</small></button><button class="point" aria-label="2026-01-07 · 2 failed / 288 probes · 31.87 ms" style="--h:10.0000%">
+          <span class="track"><i class=""><b>2</b></i></span>
+          <small>Jan 07</small></button><button class="point" aria-label="2026-01-08 · 0 failed / 288 probes · 31.84 ms" style="--h:0.0000%">
+          <span class="track"><i class=""><b>0</b></i></span>
+          <small>Jan 08</small></button><button class="point" aria-label="2026-01-09 · 6 failed / 288 probes · 30.75 ms" style="--h:30.0000%">
+          <span class="track"><i class=""><b>6</b></i></span>
+          <small>Jan 09</small></button><button class="point" aria-label="2026-01-10 · 6 failed / 288 probes · 30.81 ms" style="--h:30.0000%">
+          <span class="track"><i class=""><b>6</b></i></span>
+          <small>Jan 10</small></button><button class="point" aria-label="2026-01-11 · 4 failed / 288 probes · 31.99 ms" style="--h:20.0000%">
+          <span class="track"><i class=""><b>4</b></i></span>
+          <small>Jan 11</small></button><button class="point" aria-label="2026-01-12 · 0 failed / 288 probes · 31.64 ms" style="--h:0.0000%">
+          <span class="track"><i class=""><b>0</b></i></span>
+          <small>Jan 12</small></button><button class="point" aria-label="2026-01-13 · 3 failed / 288 probes · 30.96 ms" style="--h:15.0000%">
+          <span class="track"><i class=""><b>3</b></i></span>
+          <small>Jan 13</small></button><button class="point" aria-label="2026-01-14 · 1 failed / 288 probes · 31.33 ms" style="--h:5.0000%">
+          <span class="track"><i class=""><b>1</b></i></span>
+          <small>Jan 14</small></button></div></div>
+<div id="readout" aria-live="polite">Peak on Jan 03 · 18 of 288 probes failed.</div></section>
+<section><div class="row"><h2>Site breakdown</h2><small>4 sites</small></div>
+<div class="scroll"><table><thead><tr><th>Site</th><th>Devices</th><th>Probes</th><th>Failed</th><th>Availability</th><th>Avg latency</th><th>Avg loss</th></tr></thead><tbody><tr><th scope="row">west</th><td>3</td>
+        <td>1,008</td><td>31</td>
+        <td>96.92%</td><td>45.07 ms</td>
+        <td>4.02%</td></tr><tr><th scope="row">east</th><td>3</td>
+        <td>1,008</td><td>13</td>
+        <td>98.71%</td><td>35.55 ms</td>
+        <td>2.26%</td></tr><tr><th scope="row">south</th><td>3</td>
+        <td>1,008</td><td>11</td>
+        <td>98.91%</td><td>26.96 ms</td>
+        <td>2.07%</td></tr><tr><th scope="row">north</th><td>3</td>
+        <td>1,008</td><td>6</td>
+        <td>99.40%</td><td>18.07 ms</td>
+        <td>1.57%</td></tr></tbody></table></div></section>
+<details><summary>Ingestion &nbsp; / &nbsp; 4,032 accepted · 12 duplicates · 6 rejected</summary>
+<p>Input rows: 4,050 · Batches: 1</p><ul><li>event_id conflicts with an existing record<strong>1</strong></li><li>invalid JSON or UTF-8<strong>1</strong></li><li>invalid status<strong>1</strong></li><li>invalid timestamp; timezone required<strong>1</strong></li><li>latency_ms outside allowed range<strong>1</strong></li><li>packet_loss_pct outside allowed range<strong>1</strong></li></ul></details>
+<details><summary>How metrics are calculated</summary><p>Availability is the share of probes that succeeded. It estimates reachability at sample times. Mean latency excludes failed probes. Mean packet loss includes them at 100% loss. The demo uses synthetic hourly readings.</p></details>
+</main>
+<script>
+const points=document.querySelectorAll('.point'), readout=document.querySelector('#readout');
+function selectPoint(e){
+  points.forEach(p=>p.classList.toggle('selected',p===e.currentTarget));
+  readout.textContent=e.currentTarget.getAttribute('aria-label')+' mean latency';
+}
+points.forEach(p=>['focus','click','mouseenter'].forEach(event=>p.addEventListener(event,selectPoint)));
+</script>
+</html>
