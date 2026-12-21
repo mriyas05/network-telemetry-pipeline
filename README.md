@@ -4,6 +4,8 @@ A reproducible batch data engineering project that processes synthetic network-m
 
 **Stack:** Python 3.10+, SQLite, SQL, JSON Lines, HTML/CSS, unittest. No external services or third-party Python packages are required.
 
+**[Live example dashboard](https://mriyas05.github.io/network-telemetry-pipeline/)** — generated from the synthetic demo dataset.
+
 ## Architecture
 
 ```mermaid
